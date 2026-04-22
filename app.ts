@@ -3,8 +3,8 @@
 import cors from "cors";
 import express from "express";
 import { combinRoutes } from "./src/routes/index.js";
-import config from "./src/congif/index.js";
-import "./src/congif/dbConnection.js";
+import config from "./src/config/index.js";
+import "./src/config/dbConnection.js";
 
 const app = express();
 

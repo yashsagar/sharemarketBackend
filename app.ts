@@ -6,11 +6,19 @@ import { combinRoutes } from "./src/routes/index.js";
 import config from "./src/config/index.js";
 import "./src/config/dbConnection.js";
 
-const app = express();
+import "./src/DBOneTimeSeed/index.js";
 
-let corsOptions = {
+const corsOptions = {
   origin: "*",
 };
+
+const app = express();
+
+app.use((req, _res, next) => {
+  console.log(req.path);
+  next();
+});
+
 app.use(cors(corsOptions));
 app.use(express.json({ limit: "50mb" }));
 app.use(express.urlencoded({ extended: true, limit: "50mb" }));

@@ -1,0 +1,16 @@
+export const bhavdata = {
+  symbol: ["SYMBOL"],
+  date: ["DATE1"],
+  prevClose: ["PREV_CLOSE"],
+  open: ["OPEN_PRICE"],
+  high: ["HIGH_PRICE"],
+  low: ["LOW_PRICE"],
+  close: ["CLOSE_PRICE"],
+  lastPrice: ["LAST_PRICE"],
+  avragePrice: ["AVG_PRICE"],
+  tradedQty: ["TTL_TRD_QNTY"],
+  turnOverValue: ["TURNOVER_LACS"],
+  noOfTrades: ["NO_OF_TRADES"],
+  deliveryQty: ["DELIV_QTY"],
+  deliveryPercentage: ["DELIV_PER"],
+};

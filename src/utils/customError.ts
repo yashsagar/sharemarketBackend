@@ -1,3 +1,5 @@
+// this is custom error create by yashwanth sagar j to use in services block
+// this is class you can invoke with new key word
 // new ErrorCustom() ==> with out any argument
 // new ErrorCustom("test") ==> message argument
 // new ErrorCustom("test", { type: "test type" }) ==> message + custom state argument
@@ -7,6 +9,7 @@ type CustomErrors = {
   name?: string;
   type?: string;
   payload?: Record<string, any>;
+  isCustom?: boolean;
 };
 
 // my custom error with default value
@@ -14,6 +17,7 @@ export class ErrorCustom extends Error {
   statusCode: number;
   type: string;
   payload: Record<string, string> | any[];
+  isCustom?: boolean;
 
   constructor(
     message = "something went wrong",
@@ -22,6 +26,7 @@ export class ErrorCustom extends Error {
       name = "customError",
       type = "",
       payload = {},
+      isCustom = true,
     }: CustomErrors = {},
   ) {
     super(message);
@@ -29,6 +34,7 @@ export class ErrorCustom extends Error {
     this.statusCode = statusCode;
     this.type = type;
     this.payload = payload;
+    this.isCustom = isCustom;
 
     Error.captureStackTrace(this, this.constructor);
   }
@@ -40,6 +46,7 @@ export class ErrorCustom extends Error {
       statusCode: this.statusCode,
       type: this.type,
       payload: this.payload,
+      isCustom: this.isCustom,
     };
   }
 }

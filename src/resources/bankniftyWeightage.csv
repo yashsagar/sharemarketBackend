@@ -1,0 +1,15 @@
+rank,symbol,company,weight_percent,lot_size,weight_date
+1,HDFCBANK,HDFC Bank Ltd.,18.61,30,30-09-2026
+2,ICICIBANK,ICICI Bank Ltd.,14.18,30,30-09-2026
+3,KOTAKBANK,Kotak Mahindra Bank Ltd.,10.2,30,30-09-2026
+4,AXISBANK,Axis Bank Ltd.,10.06,30,30-09-2026
+5,SBIN,State Bank of India,9.93,30,30-09-2026
+6,FEDERALBNK,Federal Bank Ltd.,6.56,30,30-09-2026
+7,INDUSINDBK,IndusInd Bank Ltd.,4.97,30,30-09-2026
+8,AUBANK,AU Small Finance Bank Ltd.,4.85,30,30-09-2026
+9,IDFCFIRSTB,IDFC First Bank Ltd.,4.54,30,30-09-2026
+10,BANKBARODA,Bank of Baroda,3.59,30,30-09-2026
+11,CANBK,Canara Bank,0,30,30-09-2026
+12,PNB,Punjab National Bank,0,30,30-09-2026
+13,UNIONBANK,Union Bank of India,0,30,30-09-2026
+14,YESBANK,Yes Bank Ltd.,0,30,30-09-2026

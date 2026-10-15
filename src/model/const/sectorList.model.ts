@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
-import { sectorList } from "../constData/segmentList.js";
-import type { SectorListDBType } from "../types/dbTypes/sectorList.type.js";
+import { sectorList } from "../../constData/sectorList.js";
+import type { SectorListDBType } from "../../types/dbTypes/sectorList.type.js";
+import { mainDB } from "../../config/dbConnection.js";
 
 const sectorListSchema = new mongoose.Schema<SectorListDBType>(
   [
@@ -24,7 +25,7 @@ const sectorListSchema = new mongoose.Schema<SectorListDBType>(
   },
 );
 
-export const sectorListModel = mongoose.model<SectorListDBType>(
+export const sectorListModel = mainDB.model<SectorListDBType>(
   "sectorList",
   sectorListSchema,
 );

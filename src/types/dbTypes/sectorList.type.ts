@@ -1,5 +1,5 @@
 import { Types } from "mongoose";
-import { sectorList } from "../../constData/segmentList.js";
+import { sectorList } from "../../constData/sectorList.js";
 
 export type SectorListDBType = {
   name: (typeof sectorList)[number];

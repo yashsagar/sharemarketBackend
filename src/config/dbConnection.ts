@@ -1,49 +1,19 @@
 import mongoose from "mongoose";
 
-const waitForConnection = (
-  connection: mongoose.Connection,
-  name: "mainDB" | "TempDB",
-) => {
-  return new Promise((resolve, reject) => {
-    // ✅ handle already connected case
-    if (connection.readyState === 1) {
-      console.log(`${name} DB connected`);
-      return resolve(connection);
-    }
-
-    connection.once("connected", () => {
-      console.log(`${name} DB connected`);
-      resolve(connection);
-    });
-
-    connection.once("error", (error) => {
-      reject(error);
-    });
-  });
-};
-
 export const connectDBs = async (): Promise<{
   mainDB: mongoose.Connection;
   tempDB: mongoose.Connection;
 }> => {
   try {
-    const [mainDB, tempDB] = (await Promise.all([
-      (() => {
-        const mainDB = mongoose.createConnection(
-          "mongodb://127.0.0.1:27017/shareMarket",
-        );
+    const [mainDB, tempDB] = await Promise.all([
+      mongoose
+        .createConnection("mongodb://127.0.0.1:27017/shareMarket")
+        .asPromise(),
+      mongoose.createConnection("mongodb://127.0.0.1:27017/temp").asPromise(),
+    ]);
 
-        return waitForConnection(mainDB, "mainDB");
-      })(),
-
-      (() => {
-        const tempDB = mongoose.createConnection(
-          "mongodb://127.0.0.1:27017/temp",
-        );
-
-        return waitForConnection(tempDB, "TempDB");
-      })(),
-    ])) as [mongoose.Connection, mongoose.Connection];
+    console.log("mainDB connected");
+    console.log("tempDB connected");
 
     return { mainDB, tempDB };
   } catch (error) {
